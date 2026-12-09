@@ -1,0 +1,293 @@
+
+
+:root {
+    --background: #f4f0e7;
+    --dark: #20201e;
+    --orange: #f15b3a;
+    --text: #242321;
+    --muted: #77736d;
+    --border: #ded9cf;
+    --white: #ffffff;
+}
+
+
+
+body {
+    text-align: center;
+}
+
+.logo{
+    width:50px;
+    height:50px;
+    background-color: whitesmoke;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: navy;
+
+}
+
+
+section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px;
+}
+
+
+
+h1, h2, h3, h4 {
+    text-align: center;
+}
+
+
+p {
+    text-align: center;
+    max-width: 700px;
+    margin: 15px auto;
+}
+
+
+
+img {
+    display: block;
+    max-width: 100%;
+    height: 300px;
+    margin: 20px auto;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+
+
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    padding: 22px 5%;
+    background-color: var(--background);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--dark);
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--orange);
+}
+
+
+
+
+#About {
+    max-width: 1200px;
+    margin: auto;
+    padding: 100px 8%;
+}
+
+#About h3 {
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 30px;
+}
+
+#About h4 {
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-top: 55px;
+    margin-bottom: 20px;
+    color: var(--dark);
+}
+
+#About p {
+    max-width: 800px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+
+
+
+#About h4:first-of-type + p {
+    background-color: #eae4d8;
+    border-left: 5px solid var(--orange);
+    padding: 25px;
+    margin-top: 20px;
+    font-size: 20px;
+    color: var(--dark);
+    font-weight: bold;
+}
+
+
+
+
+#About ul {
+    list-style: none;
+    margin-top: 15px;
+    max-width: 850px;
+}
+
+#About ul li {
+    padding: 15px 10px;
+    border-bottom: 1px solid var(--border);
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+#About ul li::before {
+    content: "01";
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: bold;
+    margin-right: 20px;
+}
+
+#About ul li:nth-child(2)::before {
+    content: "02";
+}
+
+#About ul li:nth-child(3)::before {
+    content: "03";
+}
+
+#About ul li:nth-child(4)::before {
+    content: "04";
+}
+
+#About ul li:hover {
+    padding-left: 20px;
+    color: var(--orange);
+}
+
+
+
+
+#About a {
+    display: inline-block;
+    text-decoration: none;
+    background-color: var(--orange);
+    color: var(--white);
+    padding: 12px 25px;
+    margin-top: 25px;
+    margin-right: 12px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+#About a:hover {
+    background-color: var(--dark);
+    transform: translateY(-3px);
+}
+
+
+
+hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+}
+
+
+
+@media screen and (max-width: 768px) {
+
+    nav {
+        gap: 18px;
+        padding: 20px 10px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    #About {
+        padding: 70px 6%;
+    }
+
+    #About h4 {
+        font-size: 25px;
+    }
+
+}
+
+
+
+@media screen and (max-width: 480px) {
+
+    nav {
+        gap: 12px;
+        padding: 18px 10px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    #About {
+        padding: 45px 6%;
+    }
+
+    #About h3 {
+        font-size: 10px;
+    }
+
+    #About h4 {
+        font-size: 23px;
+        margin-top: 40px;
+    }
+
+    #About p {
+        font-size: 14px;
+    }
+
+    #About h4:first-of-type + p {
+        font-size: 16px;
+        padding: 18px;
+    }
+
+    #About ul li {
+        font-size: 14px;
+    }
+
+    #About a {
+        display: block;
+        text-align: center;
+        margin-right: 0;
+    }
+
+}
