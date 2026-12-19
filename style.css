@@ -1,62 +1,12 @@
 
 
 :root {
-    --background: #f4f0e7;
-    --dark: #20201e;
-    --orange: #f15b3a;
-    --text: #242321;
-    --muted: #77736d;
-    --border: #ded9cf;
-    --white: #ffffff;
-}
-
-
-
-body {
-    text-align: center;
-}
-
-.logo{
-    width:50px;
-    height:50px;
-    background-color: whitesmoke;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: navy;
-
-}
-
-
-section {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 50px 20px;
-}
-
-
-
-h1, h2, h3, h4 {
-    text-align: center;
-}
-
-
-p {
-    text-align: center;
-    max-width: 700px;
-    margin: 15px auto;
-}
-
-
-
-img {
-    display: block;
-    max-width: 100%;
-    height: 300px;
-    margin: 20px auto;
+    --background: #f7f3eb;
+    --dark: #292929;
+    --orange: #b85c2b;
+    --light: #ffffff;
+    --border: #ded4c8;
+    --muted: #77716a;
 }
 
 
@@ -66,38 +16,66 @@ img {
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
 body {
     background-color: var(--background);
-    color: var(--text);
+    color: var(--dark);
     font-family: Arial, Helvetica, sans-serif;
     line-height: 1.7;
-    font-size: 15px;
 }
 
+h3 {
+    font-size: 38px;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+h4 {
+    color: var(--orange);
+    font-size: 21px;
+    margin: 30px 0 15px;
+}
+
+p {
+    margin-bottom: 15px;
+}
+
+a {
+    color: var(--orange);
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+a:hover {
+    color: var(--dark);
+}
+
+hr {
+    width: 85%;
+    margin: 40px auto;
+    border: none;
+    border-top: 1px solid var(--border);
+}
 
 
 
 nav {
     display: flex;
-    justify-content: center;
+    justify-content: flex-end;
     align-items: center;
-    gap: 35px;
-    padding: 22px 5%;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 25px 8%;
     background-color: var(--background);
     border-bottom: 1px solid var(--border);
-    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 nav a {
-    text-decoration: none;
     color: var(--dark);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: bold;
-    transition: 0.3s ease;
 }
 
 nav a:hover {
@@ -106,188 +84,540 @@ nav a:hover {
 
 
 
+body:has(#Home) .logo {
+    position: absolute;
+    top: 18px;
+    left: 8%;
+    color: var(--orange);
+    font-size: 25px;
+    font-weight: bold;
+    z-index: 101;
+}
+
+#Home {
+    min-height: 580px;
+    padding: 80px 10%;
+    display: flex;
+    align-items: center;
+}
+
+#Home .container {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 15px 45px;
+}
+
+#Home h1 {
+    grid-column: 1 / -1;
+    font-size: 52px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+#Home h3 {
+    grid-column: 1 / -1;
+    margin-bottom: 5px;
+}
+
+#Home h3:first-of-type {
+    color: var(--orange);
+    font-size: 25px;
+}
+
+#Home h3:last-of-type {
+    color: var(--muted);
+    font-size: 17px;
+    font-weight: normal;
+}
+
+#Home img {
+    grid-column: 2;
+    grid-row: 4 / span 2;
+    width: 100%;
+    max-width: 330px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 5px;
+    justify-self: end;
+}
+
+#Home p {
+    grid-column: 1;
+    max-width: 500px;
+    font-size: 18px;
+}
+
+
 
 #About {
-    max-width: 1200px;
-    margin: auto;
-    padding: 100px 8%;
+    max-width: 850px;
+    margin: 70px auto;
+    padding: 20px 35px;
 }
 
 #About h3 {
-    font-size: 12px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--orange);
-    margin-bottom: 30px;
+    font-size: 40px;
 }
 
 #About h4 {
-    font-size: 30px;
-    font-weight: 800;
-    line-height: 1.2;
-    margin-top: 55px;
-    margin-bottom: 20px;
-    color: var(--dark);
+    margin-top: 35px;
 }
 
 #About p {
-    max-width: 800px;
-    color: var(--muted);
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.9;
+}
+
+#About ul {
+    padding-left: 25px;
+    margin: 15px 0 25px;
+}
+
+#About li {
+    padding: 5px 0;
+}
+
+#About li::marker {
+    color: var(--orange);
+}
+
+#About b {
+    color: var(--orange);
+}
+
+#About > a {
+    display: inline-block;
+    margin: 20px 20px 0 0;
+    font-weight: bold;
+}
+
+
+
+#Skills {
+    max-width: 1000px;
+    width: 90%;
+    margin: 65px auto;
+    padding: 35px 45px;
+    text-align: center;
+}
+
+#Skills h3 {
+    font-size: 42px;
+    margin-bottom: 45px;
+}
+
+#Skills h3::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    background-color: var(--orange);
+    margin: 15px auto;
+}
+
+#Skills h4 {
+    font-size: 23px;
+    margin-top: 45px;
     margin-bottom: 20px;
 }
 
-
-
-
-#About h4:first-of-type + p {
-    background-color: #eae4d8;
-    border-left: 5px solid var(--orange);
-    padding: 25px;
-    margin-top: 20px;
-    font-size: 20px;
+#Skills h5 {
+    font-size: 18px;
     color: var(--dark);
-    font-weight: bold;
-}
-
-
-
-
-#About ul {
-    list-style: none;
-    margin-top: 15px;
-    max-width: 850px;
-}
-
-#About ul li {
-    padding: 15px 10px;
-    border-bottom: 1px solid var(--border);
-    font-size: 16px;
-    font-weight: 600;
-    transition: 0.3s ease;
-}
-
-#About ul li::before {
-    content: "01";
-    color: var(--orange);
-    font-size: 12px;
-    font-weight: bold;
-    margin-right: 20px;
-}
-
-#About ul li:nth-child(2)::before {
-    content: "02";
-}
-
-#About ul li:nth-child(3)::before {
-    content: "03";
-}
-
-#About ul li:nth-child(4)::before {
-    content: "04";
-}
-
-#About ul li:hover {
-    padding-left: 20px;
-    color: var(--orange);
-}
-
-
-
-
-#About a {
-    display: inline-block;
-    text-decoration: none;
-    background-color: var(--orange);
-    color: var(--white);
-    padding: 12px 25px;
     margin-top: 25px;
-    margin-right: 12px;
-    font-size: 13px;
+}
+
+#Skills table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px auto 40px;
+    background-color: var(--light);
+}
+
+#Skills caption {
+    color: var(--orange);
     font-weight: bold;
+    padding: 15px;
+}
+
+#Skills th {
+    background-color: var(--dark);
+    color: var(--background);
+    padding: 16px;
+}
+
+#Skills td {
+    padding: 15px;
+    border: 1px solid var(--border);
+}
+
+#Skills tr:nth-child(even) {
+    background-color: #eee8df;
+}
+
+#Skills tr:hover {
+    background-color: #f1dfd0;
     transition: 0.3s ease;
 }
 
-#About a:hover {
-    background-color: var(--dark);
-    transform: translateY(-3px);
+#Skills p {
+    margin: 12px 0;
+}
+
+#Skills h5 + p {
+    color: var(--muted);
+}
+
+#Skills progress {
+    width: 260px;
+    max-width: 65%;
+    height: 16px;
+    accent-color: var(--orange);
+    margin: 10px;
+    vertical-align: middle;
+}
+
+#Skills ul {
+    display: inline-block;
+    text-align: left;
+    padding-left: 25px;
+    margin: 15px auto;
+}
+
+#Skills li {
+    padding: 7px 0;
+}
+
+#Skills li::marker {
+    color: var(--orange);
+}
+
+#Skills > a {
+    display: inline-block;
+    margin: 8px 12px;
+    font-weight: bold;
+}
+
+#Skills > a:hover {
+    text-decoration: underline;
+}
+
+
+#Achivement {
+    max-width: 900px;
+    min-height: 400px;
+    margin: 80px auto;
+    padding: 40px;
+}
+
+#Achivement h3 {
+    font-size: 40px;
+}
+
+#Achivement h4 {
+    display: inline-block;
+    background-color: #eee5d9;
+    color: var(--orange);
+    padding: 18px 25px;
+    border-left: 4px solid var(--orange);
+    border-radius: 4px;
 }
 
 
 
-hr {
+#Media {
+    max-width: 950px;
+    margin: 70px auto;
+    padding: 30px 40px;
+}
+
+#Media h3 {
+    font-size: 40px;
+}
+
+#Media p {
+    font-size: 17px;
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+#Media h4 {
+    margin-top: 35px;
+}
+
+#Media audio {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    margin: 20px 0 35px;
+}
+
+#Media video {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    border-radius: 6px;
+    margin: 20px 0;
+}
+
+
+#Contact {
+    max-width: 850px;
+    margin: 60px auto;
+    padding: 30px 40px;
+}
+
+#Contact h3 {
+    font-size: 40px;
+}
+
+#Contact h4 {
+    margin-top: 30px;
+}
+
+#Contact form {
+    margin-top: 25px;
+}
+
+#Contact fieldset {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+#Contact legend {
+    color: var(--orange);
+    font-weight: bold;
+    padding: 0 10px;
+}
+
+#Contact label,
+#Contact lable {
+    font-size: 14px;
+}
+
+#Contact input:not([type="checkbox"]),
+#Contact select,
+#Contact textarea {
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background-color: var(--light);
+    font-family: inherit;
+    font-size: 14px;
+    max-width: 100%;
+}
+
+#Contact input:focus,
+#Contact select:focus,
+#Contact textarea:focus {
+    outline: none;
+    border-color: var(--orange);
+}
+
+#Contact textarea {
+    width: 100%;
+    min-height: 130px;
+    resize: vertical;
+}
+
+#Contact input[type="checkbox"] {
+    accent-color: var(--orange);
+    margin-right: 8px;
+}
+
+#Contact button {
+    background-color: var(--orange);
+    color: var(--light);
     border: none;
-    border-top: 1px solid var(--border);
-    margin: 0;
+    padding: 12px 24px;
+    margin: 10px 10px 10px 0;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#Contact button:hover {
+    background-color: var(--dark);
+}
+
+#Contact ul {
+    padding-left: 25px;
+    margin-top: 15px;
+}
+
+#Contact li {
+    padding: 5px 0;
 }
 
 
 
-@media screen and (max-width: 768px) {
+footer {
+    background-color: var(--dark);
+    color: var(--background);
+    text-align: center;
+    padding: 22px;
+    margin-top: 50px;
+}
+
+footer p {
+    margin: 0;
+    font-size: 14px;
+}
+
+
+
+@media (max-width: 768px) {
 
     nav {
-        gap: 18px;
-        padding: 20px 10px;
+        justify-content: center;
+        gap: 15px;
+        padding: 20px 15px;
+    }
+
+    body:has(#Home) .logo {
+        position: static;
+        text-align: center;
+        padding-top: 15px;
+    }
+
+    #Home {
+        padding: 50px 7%;
+    }
+
+    #Home .container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    #Home h1,
+    #Home h3,
+    #Home p,
+    #Home img {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    #Home h1 {
+        font-size: 38px;
+    }
+
+    #Home img {
+        justify-self: center;
+        max-width: 280px;
+        height: 280px;
+    }
+
+    #Home p {
+        margin: 15px auto;
+    }
+
+    #About,
+    #Media,
+    #Contact,
+    #Achivement {
+        margin: 35px auto;
+        padding: 25px;
+    }
+
+    #About h3,
+    #Media h3,
+    #Contact h3,
+    #Achivement h3 {
+        font-size: 32px;
+    }
+
+    #Skills {
+        width: 95%;
+        padding: 25px 15px;
+        margin: 35px auto;
+    }
+
+    #Skills h3 {
+        font-size: 32px;
+    }
+
+    #Skills th,
+    #Skills td {
+        padding: 10px 6px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    nav {
+        gap: 12px;
     }
 
     nav a {
         font-size: 12px;
     }
 
-    #About {
-        padding: 70px 6%;
+    #Home h1 {
+        font-size: 32px;
     }
 
-    #About h4 {
-        font-size: 25px;
+    #Skills h3 {
+        font-size: 28px;
     }
 
-}
-
-
-
-@media screen and (max-width: 480px) {
-
-    nav {
-        gap: 12px;
-        padding: 18px 10px;
-    }
-
-    nav a {
+    #Skills table {
         font-size: 11px;
     }
 
-    #About {
-        padding: 45px 6%;
+    #Skills th,
+    #Skills td {
+        padding: 8px 4px;
     }
 
-    #About h3 {
-        font-size: 10px;
+    #Skills progress {
+        max-width: 80%;
     }
 
-    #About h4 {
-        font-size: 23px;
-        margin-top: 40px;
+    #Contact {
+        padding: 20px;
     }
 
-    #About p {
-        font-size: 14px;
+    #Contact fieldset {
+        padding: 15px;
     }
 
-    #About h4:first-of-type + p {
-        font-size: 16px;
-        padding: 18px;
+    #Contact input:not([type="checkbox"]),
+    #Contact select {
+        width: 100%;
     }
 
-    #About ul li {
-        font-size: 14px;
-    }
-
-    #About a {
-        display: block;
-        text-align: center;
+    #Contact button {
+        width: 100%;
         margin-right: 0;
     }
+}
 
+#About a {
+    color: var(--orange);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+#About a:hover {
+    color: var(--dark);
+    text-decoration: underline;
+}
+
+#About li {
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+#About li:hover {
+    color: var(--orange);
+    transform: translateX(6px);
 }
